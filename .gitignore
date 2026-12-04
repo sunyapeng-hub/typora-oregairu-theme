@@ -9,6 +9,7 @@ Thumbs.db
 # Design experiments are not release sources
 /previews/
 /proposals/
+/node_modules/
 
 # Personal state and credentials
 .env

@@ -1,8 +1,15 @@
-const { Plugin } = window[Symbol.for('typora-plugin-core@v2')];
+import { startTreeAutoRefresh } from './tree-refresh.js';
+const core = window[Symbol.for('typora-plugin-core@v2')];
+const { Plugin } = core;
 export default class OregairuPortrait extends Plugin {
  onload() {
+  this.stopTreeRefresh = startTreeAutoRefresh({
+   win: window, doc: document,
+   fs: typeof window.reqnode === 'function' ? window.reqnode('fs') : core.fs,
+   path: typeof window.reqnode === 'function' ? window.reqnode('path') : core.path,
+  });
   const style = document.createElement('style');
-  style.textContent = `body.oregairu-portrait-active::after{display:none!important}body.oregairu-portrait-active #write{position:relative;z-index:4;background:transparent}#oregairu-live-portrait{position:fixed;object-fit:contain;pointer-events:none;z-index:3;opacity:.7;mask-mode:luminance;-webkit-mask-source-type:luminance}body.megamenu-opened #oregairu-live-portrait{display:none!important}@media print{#oregairu-live-portrait{display:none!important}}`;
+  style.textContent = `body.oregairu-portrait-active::after{display:none!important}body.oregairu-portrait-active #write{position:relative;z-index:4;background:transparent}#oregairu-live-portrait{position:fixed;object-fit:contain;border:0;border-radius:0;max-width:none;pointer-events:none;z-index:3;opacity:.7;mask-mode:luminance;-webkit-mask-source-type:luminance}body.megamenu-opened #oregairu-live-portrait,body.typora-sourceview-on #oregairu-live-portrait{display:none!important}@media print{#oregairu-live-portrait{display:none!important}}`;
   document.head.append(style);
   const img = document.createElement('img'); img.id='oregairu-live-portrait'; img.alt=''; img.setAttribute('aria-hidden','true');
   let timer=0, stopped=false, lastRole='', observer=null, observed=null;
@@ -15,7 +22,7 @@ export default class OregairuPortrait extends Plugin {
    if(!active){img.remove();return;}
    if(observed!==write){observer?.disconnect();observed=write;observer=new MutationObserver(schedule);observer.observe(write,{childList:true,subtree:true,characterData:true});}
    const empty=!write.textContent.trim()&&!write.querySelector('img,table,pre,.md-math-block,hr');
-   if(empty||document.body.classList.contains('megamenu-opened')){img.remove();return;}
+   if(empty||document.body.classList.contains('megamenu-opened')||document.body.classList.contains('typora-sourceview-on')){img.remove();return;}
    if(img.parentNode!==content)content.append(img);
    if(lastRole!==role){lastRole=role;img.src=new URL('./'+role+'.png',import.meta.url).href;}
    const area=content.getBoundingClientRect(),w=Math.min(210,Math.max(125,area.width*.19)),h=Math.min(340,area.height*.43);
@@ -37,5 +44,5 @@ export default class OregairuPortrait extends Plugin {
   const interval=setInterval(schedule,1500);schedule();
   this.cleanup=()=>{stopped=true;clearTimeout(timer);clearInterval(interval);observer?.disconnect();themeObserver.disconnect();bodyObserver.disconnect();document.removeEventListener('scroll',schedule,true);window.removeEventListener('resize',schedule);document.removeEventListener('input',schedule,true);img.remove();style.remove();document.body.classList.remove('oregairu-portrait-active');};
  }
- onunload(){this.cleanup?.();}
+ onunload(){this.stopTreeRefresh?.();this.cleanup?.();}
 }

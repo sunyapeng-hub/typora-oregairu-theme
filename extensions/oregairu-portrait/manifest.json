@@ -1,5 +1,5 @@
 {
-  "version": "0.0.3",
+  "version": "0.0.5",
   "id": "local.oregairu-portrait",
   "platforms": [
     "win32",
@@ -8,7 +8,7 @@
   ],
   "name": "Oregairu 动态立绘",
   "minCoreVersion": "2.0.0",
-  "description": "Right-corner portrait with soft text-overlap masking for current Oregairu themes.",
+  "description": "右下角柔边立绘，以及目录变更校验、缺失展开状态恢复和空闲自动刷新。",
   "minAppVersion": "1.5.0",
   "author": "Local"
 }

@@ -47,13 +47,12 @@ body::after {
  left: 12px; bottom: 42px;
  width: var(--character-width); height: min(var(--character-height), calc(100vh - 100px));
  background: url('./oregairu/yukino.png') center bottom / contain no-repeat;
- opacity: var(--character-opacity); pointer-events: none; z-index: 1000;
+ opacity: var(--character-opacity); pointer-events: none; z-index: 2;
 }
 body.megamenu-opened::after { display: none; }
 @media print { body::after { display: none; } }
 /* Opening page: a single explicitly sized overlay inside the editor. */
-/* Preserve native scrolling; fixed context menus must share the sidebar's stacking context. */
-content { position: absolute; overflow-y: auto; }
+/* Native content positioning and scrolling are managed by Typora. */
 body:has(#write > p:only-child:empty)::after,
 body:has(#write > p:only-child > span:only-child:empty)::after { display: none; }
 content:has(#write > p:only-child:empty)::after,

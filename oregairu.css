@@ -33,7 +33,6 @@
 html { font-size: 16px; }
 body {
   font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  line-height: 1.75;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
@@ -43,6 +42,7 @@ body {
   max-width: none;
   margin: 0;
   padding: 40px 48px 100px 184px;
+  line-height: 1.75;
   text-align: left;
   letter-spacing: 0;
 }
@@ -66,39 +66,39 @@ body.pin-opened content::after {
 }
 body.megamenu-opened content::after { display: none; }
 #write > :first-child { margin-top: 0; }
-p { margin: 1em 0; }
-h1, h2, h3, h4, h5, h6 {
+#write p { margin: 1em 0; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
   color: var(--heading);
   font-weight: 600;
   line-height: 1.45;
   margin: 1.8em 0 .7em;
 }
-h1 { font-size: 1.9rem; letter-spacing: -.02em; padding-bottom: 0; border: 0; }
-h2 { font-size: 1.4rem; border: 0; padding-left: 0; }
-h3 { font-size: 1.18rem; }
-h4 { font-size: 1.1rem; }
-h5, h6 { font-size: 1rem; }
-h6 { color: var(--muted); }
+#write h1 { font-size: 1.9rem; letter-spacing: -.02em; padding-bottom: 0; border: 0; }
+#write h2 { font-size: 1.4rem; border: 0; padding-left: 0; }
+#write h3 { font-size: 1.18rem; }
+#write h4 { font-size: 1.1rem; }
+#write h5, #write h6 { font-size: 1rem; }
+#write h6 { color: var(--muted); }
 #write a { color: var(--primary-color); text-decoration: none; border-bottom: 1px solid #aac3d6; text-underline-offset: .2em; }
 #write a:hover { color: var(--pink); border-bottom-color: var(--pink); }
-strong { color: var(--heading); font-weight: 600; }
-em { color: inherit; }
-del { color: var(--muted); }
-mark { background: #f4e2e9; color: #70445a; border-radius: 3px; padding: .08em .25em; }
-blockquote { margin: 1.4em 0; padding: .15em 1.1em; border-left: 3px solid #afbdc8; border-radius: 0; background: transparent; color: #626b73; }
-blockquote p:first-child { margin-top: .2em; }
-blockquote p:last-child { margin-bottom: .2em; }
-blockquote blockquote { border-left-color: #c797aa; }
+#write strong { color: var(--heading); font-weight: 600; }
+#write em { color: inherit; }
+#write del { color: var(--muted); }
+#write mark { background: #f4e2e9; color: #70445a; border-radius: 3px; padding: .08em .25em; }
+#write blockquote { margin: 1.4em 0; padding: .15em 1.1em; border-left: 3px solid #afbdc8; border-radius: 0; background: transparent; color: #626b73; }
+#write blockquote p:first-child { margin-top: .2em; }
+#write blockquote p:last-child { margin-bottom: .2em; }
+#write blockquote blockquote { border-left-color: #c797aa; }
 /* Document link/list decoration must not affect Typora's UI menus. */
 #write ul, #write ol { padding-left: 1.8em; }
 #write li { margin: .28em 0; }
 #write li::marker { color: var(--muted); }
 .md-task-list-item > input { accent-color: var(--primary-color); }
-hr { height: 1px; border: 0; background: var(--line); margin: 2em 0; }
-code, kbd, pre, .md-fences { font-family: var(--monospace); }
-code { font-size: .88em; background: var(--code-bg); color: #394550; padding: .18em .4em; border-radius: 5px; }
+#write hr { height: 1px; border: 0; background: var(--line); margin: 2em 0; }
+#write code, #write kbd, #write pre, #write .md-fences { font-family: var(--monospace); }
+#write code { font-size: .88em; background: var(--code-bg); color: #394550; padding: .18em .4em; border-radius: 5px; }
 .md-fences { font-size: .875rem; line-height: 1.65; padding: 1.15em 1.3em; margin: 1.4em 0; border: 1px solid #e0e2e4; border-radius: 10px; background: #f0f1f2; }
-.md-fences code { padding: 0; background: transparent; }
+#write .md-fences code { padding: 0; background: transparent; }
 .CodeMirror { color: var(--text-color); background: transparent; }
 .CodeMirror-gutters { background: transparent; border-right: 1px solid var(--line); }
 .CodeMirror-linenumber { color: var(--muted); }
@@ -109,17 +109,17 @@ code { font-size: .88em; background: var(--code-bg); color: #394550; padding: .1
 .cm-s-inner .cm-def, .cm-s-inner .cm-variable-2 { color: #3d7397; }
 .cm-s-inner .cm-tag { color: #47718c; }
 .cm-s-inner .cm-attribute { color: #96627c; }
-kbd { background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: .1em .4em; font-size: .85em; }
-table { width: 100%; margin: 1.5em 0; border-collapse: collapse; font-size: .94em; }
-th, td { border: 1px solid var(--line); padding: .6em .9em; }
-th { background: #eeefef; color: var(--heading); font-weight: 600; }
-tr:nth-child(even) { background: #f4f4f2; }
-img { max-width: 100%; border-radius: 6px; }
+#write kbd { background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: .1em .4em; font-size: .85em; }
+#write table { width: 100%; margin: 1.5em 0; border-collapse: collapse; font-size: .94em; }
+#write th, #write td { border: 1px solid var(--line); padding: .6em .9em; }
+#write th { background: #eeefef; color: var(--heading); font-weight: 600; }
+#write tr:nth-child(even) { background: #f4f4f2; }
+#write img { max-width: 100%; border-radius: 6px; }
 .md-image > .md-meta { color: var(--muted); }
 .md-toc { background: var(--ice); border: 1px solid var(--line); border-radius: 8px; padding: 1em 1.4em; margin: 1.5em 0; }
 .md-toc-content { margin: 0; }
 .md-toc-item { line-height: 1.8; }
-.md-toc a { border: 0; }
+#write .md-toc a { border: 0; }
 .footnotes { color: var(--muted); font-size: .88em; border-top: 1px solid var(--line); margin-top: 3em; }
 .md-footnote { color: var(--pink); background: #f4e7ed; border-radius: 3px; padding: 0 .2em; }
 .md-meta { color: var(--muted); }
@@ -133,17 +133,23 @@ img { max-width: 100%; border-radius: 6px; }
 .outline-active { color: var(--primary-color); font-weight: 600; }
 #typora-source { font-family: var(--monospace); color: var(--text-color); }
 #write .md-math-block { margin: 1.5em 0; }
+/* Match official UI font handling without applying document element layouts. */
+header, .context-menu, .megamenu-content, footer {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+body.typora-sourceview-on content::after,
+body.typora-sourceview-on::after { visibility: hidden !important; }
 @media (max-width: 800px) {
   #write { padding: 28px 24px 230px; }
   content::after { width: 96px; height: 186px; opacity: .6; }
-  h1 { font-size: 1.8rem; }
-  h2 { font-size: 1.35rem; }
+  #write h1 { font-size: 1.8rem; }
+  #write h2 { font-size: 1.35rem; }
 }
 @media print {
   :root { --bg-color: #fff; --text-color: #222; }
   #write { max-width: none; padding: 0; }
   content::after { display: none; }
-  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
-  blockquote, .md-fences, tr, img { break-inside: avoid; }
-  a { color: #354f65; }
+  #write h1, #write h2, #write h3, #write h4, #write h5, #write h6 { break-after: avoid; }
+  #write blockquote, #write .md-fences, #write tr, #write img { break-inside: avoid; }
+  #write a { color: #354f65; }
 }
